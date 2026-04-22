@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Quest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="header-left">
+                <h1 id="app-title">Network Quest</h1>
+            </div>
+            <div class="header-right">
+                <div class="xp-display">
+                    <span class="xp-icon">&#9733;</span>
+                    <span id="total-xp">0</span> XP
+                </div>
+                <button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">&#20013;&#25991;</button>
+            </div>
+        </header>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="hero">
+                <div class="hero-icon">&#127760;</div>
+                <h2 id="hero-title">Welcome, Network Adventurer!</h2>
+                <p id="hero-desc">Master the foundations of networking through 5 worlds of challenges. Learn about OSI layers, Ethernet, IP addressing, transport protocols, and Juniper Junos OS -- all through interactive quests!</p>
+            </div>
+            <div class="difficulty-select">
+                <h3 id="diff-title">Choose Your Difficulty</h3>
+                <div class="difficulty-cards">
+                    <button class="diff-card" onclick="startGame('adventurer')">
+                        <div class="diff-icon">&#128171;</div>
+                        <h4 id="diff-adv-title">Adventurer</h4>
+                        <p id="diff-adv-desc">More hints, multiple choice, forgiving</p>
+                    </button>
+                    <button class="diff-card" onclick="startGame('warrior')">
+                        <div class="diff-icon">&#9876;&#65039;</div>
+                        <h4 id="diff-war-title">Warrior</h4>
+                        <p id="diff-war-desc">Fewer hints, some open-ended</p>
+                    </button>
+                    <button class="diff-card" onclick="startGame('legend')">
+                        <div class="diff-icon">&#128081;</div>
+                        <h4 id="diff-leg-title">Legend</h4>
+                        <p id="diff-leg-desc">Minimal hints, scenario-based</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- World Map Screen -->
+        <div id="world-map" class="screen">
+            <h2 id="map-title">World Map</h2>
+            <div class="worlds-grid">
+                <button class="world-card" id="world-0" onclick="enterWorld(0)">
+                    <div class="world-num">1</div>
+                    <div class="world-icon">&#127970;</div>
+                    <h3 id="w0-title">The Foundation</h3>
+                    <p id="w0-desc">OSI & TCP/IP Models</p>
+                    <div class="world-progress" id="w0-progress">0 / 3</div>
+                </button>
+                <button class="world-card locked" id="world-1" onclick="enterWorld(1)">
+                    <div class="world-num">2</div>
+                    <div class="world-icon">&#127969;</div>
+                    <h3 id="w1-title">The Local Village</h3>
+                    <p id="w1-desc">Ethernet & MAC Addresses</p>
+                    <div class="world-progress" id="w1-progress">0 / 3</div>
+                </button>
+                <button class="world-card locked" id="world-2" onclick="enterWorld(2)">
+                    <div class="world-num">3</div>
+                    <div class="world-icon">&#127984;</div>
+                    <h3 id="w2-title">The Addressing Kingdom</h3>
+                    <p id="w2-desc">IPv4 & IPv6</p>
+                    <div class="world-progress" id="w2-progress">0 / 3</div>
+                </button>
+                <button class="world-card locked" id="world-3" onclick="enterWorld(3)">
+                    <div class="world-num">4</div>
+                    <div class="world-icon">&#128739;</div>
+                    <h3 id="w3-title">The Transport Highway</h3>
+                    <p id="w3-desc">TCP & UDP</p>
+                    <div class="world-progress" id="w3-progress">0 / 3</div>
+                </button>
+                <button class="world-card locked" id="world-4" onclick="enterWorld(4)">
+                    <div class="world-num">5</div>
+                    <div class="world-icon">&#127795;</div>
+                    <h3 id="w4-title">The Juniper Grove</h3>
+                    <p id="w4-desc">Junos OS Fundamentals</p>
+                    <div class="world-progress" id="w4-progress">0 / 3</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Level Screen -->
+        <div id="level-screen" class="screen">
+            <div class="level-header">
+                <button class="back-btn" onclick="showWorldMap()" id="back-map-btn">&#8592; Back to Map</button>
+                <div class="level-badge" id="level-badge">Learn</div>
+            </div>
+            <div class="level-content">
+                <div id="lesson-area" class="lesson-area"></div>
+                <div id="question-area" class="question-area"></div>
+                <div id="feedback-area" class="feedback-area hidden"></div>
+                <div id="hint-area" class="hint-area hidden"></div>
+                <button id="hint-btn" class="hint-btn" onclick="showHint()">
+                    <span id="hint-btn-text">Show Hint</span> &#128161;
+                </button>
+                <button id="next-btn" class="next-btn hidden" onclick="nextQuestion()">
+                    <span id="next-btn-text">Next</span> &#8594;
+                </button>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="complete-screen" class="screen">
+            <div class="complete-content">
+                <div class="complete-icon">&#127942;</div>
+                <h2 id="complete-title">Level Complete!</h2>
+                <p id="complete-xp-text">You earned</p>
+                <div class="xp-earned" id="xp-earned">+50 XP</div>
+                <div id="junos-bonus" class="junos-bonus hidden">
+                    <h3 id="junos-title">Junos Connection Unlocked!</h3>
+                    <p id="junos-text"></p>
+                </div>
+                <button class="continue-btn" onclick="showWorldMap()" id="continue-btn-text">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="questions.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
