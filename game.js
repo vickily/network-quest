@@ -1,3 +1,28 @@
+let activeQuestions = [];
+
+function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function prepareQuestions(questions) {
+    return shuffle(questions).map(q => {
+        const order = shuffle(q.choices.en.map((_, i) => i));
+        return {
+            ...q,
+            choices: {
+                en: order.map(i => q.choices.en[i]),
+                zh: order.map(i => q.choices.zh[i]),
+            },
+            correct: order.indexOf(q.correct),
+        };
+    });
+}
+
 // Game State
 let state = {
     difficulty: 'adventurer',
@@ -105,20 +130,17 @@ function showLevel() {
         lessonArea.classList.add('hidden');
     }
 
+    activeQuestions = prepareQuestions(level.questions);
     showQuestion();
 }
 
 function showQuestion() {
-    const world = worlds[state.currentWorld];
-    const level = world.levels[state.currentLevel];
-    const questions = level.questions;
-
-    if (state.currentQuestion >= questions.length) {
+    if (state.currentQuestion >= activeQuestions.length) {
         completeLevel();
         return;
     }
 
-    const q = questions[state.currentQuestion];
+    const q = activeQuestions[state.currentQuestion];
     const questionArea = document.getElementById('question-area');
     const feedbackArea = document.getElementById('feedback-area');
     const hintArea = document.getElementById('hint-area');
@@ -148,9 +170,7 @@ function selectAnswer(index) {
     if (state.answered) return;
     state.answered = true;
 
-    const world = worlds[state.currentWorld];
-    const level = world.levels[state.currentLevel];
-    const q = level.questions[state.currentQuestion];
+    const q = activeQuestions[state.currentQuestion];
     const feedbackArea = document.getElementById('feedback-area');
     const nextBtn = document.getElementById('next-btn');
     const hintBtn = document.getElementById('hint-btn');
@@ -194,9 +214,7 @@ function selectAnswer(index) {
 }
 
 function showHint() {
-    const world = worlds[state.currentWorld];
-    const level = world.levels[state.currentLevel];
-    const q = level.questions[state.currentQuestion];
+    const q = activeQuestions[state.currentQuestion];
     const hintArea = document.getElementById('hint-area');
 
     hintArea.textContent = q.hint[currentLang] || q.hint['en'];
