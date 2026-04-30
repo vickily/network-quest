@@ -239,6 +239,23 @@ function completeLevel() {
     saveState();
 }
 
+function resetProgress() {
+    if (!confirm(t('resetConfirm'))) return;
+    localStorage.removeItem('nq-state');
+    state = {
+        difficulty: 'adventurer',
+        totalXP: 0,
+        currentWorld: 0,
+        currentLevel: 0,
+        currentQuestion: 0,
+        levelXP: 0,
+        worldProgress: [0, 0, 0, 0, 0],
+        answered: false
+    };
+    document.getElementById('total-xp').textContent = 0;
+    showScreen('start-screen');
+}
+
 // Check if returning player
 function init() {
     loadState();

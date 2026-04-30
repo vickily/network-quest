@@ -35,6 +35,8 @@ const translations = {
         correct: "Correct!",
         incorrect: "Not quite.",
         locked: "Complete the previous world first!",
+        resetBtn: "Reset Progress",
+        resetConfirm: "Reset all progress? This will erase your XP and start you over from the beginning.",
     },
     zh: {
         appTitle: "\u7f51\u7edc\u63a2\u9669",
@@ -72,6 +74,8 @@ const translations = {
         correct: "\u6b63\u786e\uff01",
         incorrect: "\u4e0d\u5bf9\u54e6\u3002",
         locked: "\u8bf7\u5148\u5b8c\u6210\u524d\u4e00\u4e2a\u4e16\u754c\uff01",
+        resetBtn: "\u91cd\u7f6e\u8fdb\u5ea6",
+        resetConfirm: "\u91cd\u7f6e\u6240\u6709\u8fdb\u5ea6\uff1f\u8fd9\u5c06\u6e05\u9664\u4f60\u7684XP\u5e76\u4ece\u5934\u5f00\u59cb\u3002",
     }
 };
 
@@ -112,5 +116,7 @@ function applyTranslations() {
     document.getElementById('back-map-btn').textContent = t('backToMap');
     document.getElementById('hint-btn-text').textContent = t('showHint');
     document.getElementById('lang-toggle').textContent = t('langToggle');
+    const resetBtn = document.getElementById('reset-btn');
+    if (resetBtn) resetBtn.textContent = t('resetBtn');
     document.title = t('appTitle');
 }

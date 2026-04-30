@@ -267,6 +267,27 @@ header h1 {
     font-weight: 600;
 }
 
+.reset-row {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
+.reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 0.4rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.reset-btn:hover {
+    border-color: var(--error);
+    color: var(--error);
+}
+
 /* Level Screen */
 .level-header {
     display: flex;
